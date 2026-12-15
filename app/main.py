@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers import users
 
 from app.routers import product, inventory, customer, order, auth
 
@@ -27,6 +28,7 @@ app.include_router(inventory.router)
 app.include_router(customer.router)
 app.include_router(order.router)
 app.include_router(auth.router)
+app.include_router(users.router)
 
 
 @app.get("/")

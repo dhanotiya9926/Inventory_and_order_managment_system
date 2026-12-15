@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login.jsx";
@@ -7,6 +6,7 @@ import Products from "./pages/products.jsx";
 import Inventory from "./pages/Inventory.jsx";
 import Customers from "./pages/customers.jsx";
 import Orders from "./pages/orders.jsx";
+import ManageUsers from "./pages/ManageUsers.jsx";
 
 import Sidebar from "./components/Sidebar.jsx";
 import "./App.css";
@@ -17,6 +17,22 @@ function ProtectedRoute({ children }) {
 
   if (!token) {
     return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+// Admin Protected Route
+function AdminRoute({ children }) {
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  if (!token) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (role !== "admin") {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return children;
@@ -39,6 +55,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         {/* Login */}
         <Route path="/" element={<Login />} />
 
@@ -102,8 +119,24 @@ function App() {
           }
         />
 
+        {/* Manage Users - Admin Only */}
+        <Route
+          path="/manage-users"
+          element={
+            <AdminRoute>
+              <Layout>
+                <ManageUsers />
+              </Layout>
+            </AdminRoute>
+          }
+        />
+
         {/* Unknown Route */}
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route
+          path="*"
+          element={<Navigate to="/dashboard" replace />}
+        />
+
       </Routes>
     </BrowserRouter>
   );

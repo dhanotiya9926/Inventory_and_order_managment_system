@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, ConfigDict, Field, EmailStr, field_validator
 from enum import Enum
 import re
@@ -142,13 +141,19 @@ class OrderStatusUpdate(BaseModel):
 
 
 # =========================
-# User Schemas
+# User Management Schemas
 # =========================
+
+class UserRole(str, Enum):
+    ADMIN = "admin"
+    STAFF = "staff"
+
 
 class UserCreate(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+    role: UserRole = UserRole.STAFF
 
     @field_validator("username")
     @classmethod

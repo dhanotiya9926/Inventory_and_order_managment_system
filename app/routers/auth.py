@@ -1,13 +1,20 @@
+from datetime import timedelta
+
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
 from app.schemas import UserCreate, UserResponse
-from app.core.security import hash_password
-from fastapi.security import OAuth2PasswordRequestForm
-from app.core.security import verify_password, create_access_token
-from datetime import timedelta
+
+from app.core.security import (
+    hash_password,
+    verify_password,
+    create_access_token,
+    require_admin
+)
+
 
 router = APIRouter(
     prefix="/auth",
@@ -15,7 +22,10 @@ router = APIRouter(
 )
 
 
-# User Registration
+# =========================
+# Admin Only - Create User
+# =========================
+
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -23,7 +33,8 @@ router = APIRouter(
 )
 def register_user(
     user_data: UserCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(require_admin)
 ):
 
     # Check existing username
@@ -33,7 +44,7 @@ def register_user(
 
     if existing_username:
         raise HTTPException(
-            status_code=400,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail="Username already registered"
         )
 
@@ -44,8 +55,15 @@ def register_user(
 
     if existing_email:
         raise HTTPException(
-            status_code=400,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail="Email already registered"
+        )
+
+    # Validate role
+    if user_data.role not in ["admin", "staff"]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Role must be admin or staff"
         )
 
     # Hash password
@@ -56,7 +74,8 @@ def register_user(
         username=user_data.username,
         email=user_data.email,
         hashed_password=hashed_password,
-        role="staff"
+        role=user_data.role,
+        is_active=True
     )
 
     db.add(new_user)
@@ -64,6 +83,12 @@ def register_user(
     db.refresh(new_user)
 
     return new_user
+
+
+# =========================
+# User Login
+# =========================
+
 @router.post("/login")
 def login_user(
     form_data: OAuth2PasswordRequestForm = Depends(),
@@ -78,7 +103,7 @@ def login_user(
     # Check user exists
     if not user:
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password"
         )
 
@@ -88,14 +113,14 @@ def login_user(
         user.hashed_password
     ):
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password"
         )
 
     # Check active user
     if not user.is_active:
         raise HTTPException(
-            status_code=403,
+            status_code=status.HTTP_403_FORBIDDEN,
             detail="User account is inactive"
         )
 
@@ -113,3 +138,20 @@ def login_user(
         "role": user.role,
         "username": user.username
     }
+
+
+# =========================
+# Get Current User Profile
+# =========================
+
+from app.core.security import get_current_user
+
+
+@router.get(
+    "/me",
+    response_model=UserResponse
+)
+def get_my_profile(
+    current_user: User = Depends(get_current_user)
+):
+    return current_user
