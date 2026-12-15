@@ -1,0 +1,196 @@
+
+/* =========================
+   Inventory Page
+========================= */
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 10px;
+}
+
+/* =========================
+   Cards
+========================= */
+
+.inventory-form-card,
+.inventory-table-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.inventory-form-card h2,
+.inventory-table-card h2 {
+  font-size: 21px;
+  color: #1e293b;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* =========================
+   Form
+========================= */
+
+.inventory-form-card form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.inventory-form-card label {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.inventory-form-card select,
+.inventory-form-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #334155;
+  outline: none;
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.inventory-form-card select:focus,
+.inventory-form-card input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* =========================
+   Submit Button
+========================= */
+
+.inventory-form-card button {
+  grid-column: 1 / -1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.inventory-form-card button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Tables
+========================= */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inventory-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.inventory-table-card thead {
+  background: #f1f5f9;
+}
+
+.inventory-table-card th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.inventory-table-card td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.inventory-table-card tbody tr {
+  transition: 0.2s ease;
+}
+
+.inventory-table-card tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================
+   Stock Status
+========================= */
+
+.stock-low {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-good {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================
+   Loading / Empty State
+========================= */
+
+.inventory-table-card p {
+  color: #64748b;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+  .inventory-page {
+    padding: 5px;
+    gap: 18px;
+  }
+
+  .inventory-form-card,
+  .inventory-table-card {
+    padding: 18px;
+  }
+
+  .inventory-form-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-form-card button {
+    grid-column: auto;
+  }
+
+  .inventory-form-card h2,
+  .inventory-table-card h2 {
+    font-size: 18px;
+  }
+}

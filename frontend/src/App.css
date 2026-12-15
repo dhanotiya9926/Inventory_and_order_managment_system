@@ -1,0 +1,89 @@
+
+/* ===============================
+   Global Reset
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* ===============================
+   Main Application Layout
+================================ */
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+/* ===============================
+   Sidebar
+================================ */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: #172554;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ===============================
+   Main Content
+================================ */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+  background: #f1f5f9;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   Common Buttons
+================================ */
+
+button {
+  font-family: inherit;
+}
+
+/* ===============================
+   Responsive Layout
+================================ */
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+  }
+
+  .main-content {
+    width: 100%;
+    min-height: auto;
+  }
+}

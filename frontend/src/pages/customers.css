@@ -1,0 +1,257 @@
+
+/* =========================
+   Customers Page
+========================= */
+
+.customers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 10px;
+}
+
+/* =========================
+   Cards
+========================= */
+
+.customer-form-card,
+.customer-list-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.customer-form-card h2,
+.customer-list-card h2 {
+  font-size: 21px;
+  color: #1e293b;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* =========================
+   Customer Form
+========================= */
+
+.customer-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.customer-form input,
+.customer-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+  outline: none;
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.customer-form input:focus,
+.customer-form textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.customer-form textarea {
+  grid-column: 1 / -1;
+  resize: vertical;
+}
+
+/* =========================
+   Form Buttons
+========================= */
+
+.customer-form-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+}
+
+.customer-btn-primary,
+.customer-btn-secondary {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.customer-btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.customer-btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.customer-btn-secondary {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.customer-btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+/* =========================
+   Customer List Header
+========================= */
+
+.customer-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.customer-list-header h2 {
+  margin-bottom: 0;
+}
+
+.customer-search {
+  width: 300px;
+  max-width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.customer-search:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* =========================
+   Customer Table
+========================= */
+
+.customer-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.customer-table thead {
+  background: #f1f5f9;
+}
+
+.customer-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.customer-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.customer-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================
+   Action Buttons
+========================= */
+
+.customer-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.customer-btn-edit,
+.customer-btn-delete {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-btn-edit {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.customer-btn-edit:hover {
+  background: #bfdbfe;
+}
+
+.customer-btn-delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.customer-btn-delete:hover {
+  background: #fecaca;
+}
+
+/* =========================
+   Loading / Empty State
+========================= */
+
+.customer-list-card p {
+  color: #64748b;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+  .customers-page {
+    padding: 5px;
+    gap: 18px;
+  }
+
+  .customer-form-card,
+  .customer-list-card {
+    padding: 18px;
+  }
+
+  .customer-form {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-form textarea,
+  .customer-form-buttons {
+    grid-column: auto;
+  }
+
+  .customer-list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .customer-search {
+    width: 100%;
+  }
+}
