@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import "./Customers.css";
@@ -8,6 +7,9 @@ function Customers() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [editId, setEditId] = useState(null);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -134,9 +136,29 @@ function Customers() {
     }
   };
 
+  // Pagination
+  const totalPages = Math.max(
+    1,
+    Math.ceil(customers.length / pageSize)
+  );
+
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const paginatedCustomers = customers.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  // Reset Search
+  const resetSearch = () => {
+    setSearch("");
+    setCurrentPage(1);
+  };
+
   return (
     <div className="customers-page">
       {/* Customer Form */}
+
       <div className="customer-form-card">
         <h2>{editId ? "Update Customer" : "Add New Customer"}</h2>
 
@@ -196,6 +218,7 @@ function Customers() {
       </div>
 
       {/* Customer List */}
+
       <div className="customer-list-card">
         <div className="customer-list-header">
           <h2>Customers List</h2>
@@ -204,9 +227,39 @@ function Customers() {
             type="text"
             placeholder="Search by name or email..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             className="customer-search"
           />
+        </div>
+
+        <div className="customer-toolbar">
+          <span className="customer-count">
+            Total Customers: {customers.length}
+          </span>
+
+          <div className="customer-toolbar-actions">
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setCurrentPage(1);
+              }}
+            >
+              <option value={5}>5 Per Page</option>
+              <option value={10}>10 Per Page</option>
+              <option value={20}>20 Per Page</option>
+            </select>
+
+            <button
+              className="customer-btn-secondary"
+              onClick={resetSearch}
+            >
+              Reset Search
+            </button>
+          </div>
         </div>
 
         {loading ? (
@@ -214,52 +267,149 @@ function Customers() {
         ) : customers.length === 0 ? (
           <p>No customers found.</p>
         ) : (
-          <div className="customer-table-container">
-            <table className="customer-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Address</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {customers.map((customer) => (
-                  <tr key={customer.id}>
-                    <td>{customer.id}</td>
-                    <td>{customer.name}</td>
-                    <td>{customer.email}</td>
-                    <td>{customer.phone}</td>
-                    <td>{customer.address}</td>
-
-                    <td>
-                      <div className="customer-action-buttons">
-                        <button
-                          className="customer-btn-edit"
-                          onClick={() => handleEdit(customer)}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="customer-btn-delete"
-                          onClick={() => handleDelete(customer.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+          <>
+            <div className="customer-table-container">
+              <table className="customer-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+
+                <tbody>
+                  {paginatedCustomers.map((customer) => (
+                    <tr key={customer.id}>
+                      <td>{customer.id}</td>
+                      <td>{customer.name}</td>
+                      <td>{customer.email}</td>
+                      <td>{customer.phone}</td>
+                      <td>{customer.address}</td>
+
+                      <td>
+                        <div className="customer-action-buttons">
+                          <button
+                            className="customer-btn-view"
+                            onClick={() =>
+                              setSelectedCustomer(customer)
+                            }
+                          >
+                            View
+                          </button>
+
+                          <button
+                            className="customer-btn-edit"
+                            onClick={() => handleEdit(customer)}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            className="customer-btn-delete"
+                            onClick={() =>
+                              handleDelete(customer.id)
+                            }
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+
+            <div className="customer-pagination">
+              <button
+                disabled={currentPage === 1}
+                onClick={() =>
+                  setCurrentPage(currentPage - 1)
+                }
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() =>
+                  setCurrentPage(currentPage + 1)
+                }
+              >
+                Next
+              </button>
+            </div>
+          </>
         )}
       </div>
+
+      {/* Customer Details Modal */}
+
+      {selectedCustomer && (
+        <div
+          className="customer-modal-overlay"
+          onClick={() => setSelectedCustomer(null)}
+        >
+          <div
+            className="customer-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="customer-modal-header">
+              <h2>Customer Details</h2>
+
+              <button
+                onClick={() => setSelectedCustomer(null)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="customer-details">
+              <p>
+                <strong>Customer ID:</strong>{" "}
+                {selectedCustomer.id}
+              </p>
+
+              <p>
+                <strong>Name:</strong>{" "}
+                {selectedCustomer.name}
+              </p>
+
+              <p>
+                <strong>Email:</strong>{" "}
+                {selectedCustomer.email}
+              </p>
+
+              <p>
+                <strong>Phone:</strong>{" "}
+                {selectedCustomer.phone}
+              </p>
+
+              <p>
+                <strong>Address:</strong>{" "}
+                {selectedCustomer.address}
+              </p>
+            </div>
+
+            <button
+              className="customer-btn-secondary"
+              onClick={() => setSelectedCustomer(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

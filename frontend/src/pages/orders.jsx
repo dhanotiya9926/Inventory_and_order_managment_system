@@ -16,14 +16,20 @@ function Orders() {
   const [orderItems, setOrderItems] = useState([]);
 
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
 
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  // Advanced filters
   const [filterStatus, setFilterStatus] = useState("");
+  const [searchOrder, setSearchOrder] = useState("");
+  const [filterDate, setFilterDate] = useState("");
+  const [pageSize, setPageSize] = useState(5);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Read role directly from JWT token
+  // Read role from JWT
   const getUserRole = () => {
     const token = localStorage.getItem("token");
 
@@ -47,17 +53,27 @@ function Orders() {
     fetchProducts();
   }, []);
 
-  // Fetch all orders
+  // Fetch Orders
   const fetchOrders = async () => {
     try {
+      setError("");
+
       const response = await API.get("/orders/");
-      setOrders(response.data);
+
+      setOrders(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       setError(err.response?.data?.detail || "Unable to load orders");
     }
   };
 
-  // Fetch customers
+  // Refresh Orders
+  const refreshOrders = async () => {
+    setRefreshing(true);
+    await fetchOrders();
+    setRefreshing(false);
+  };
+
+  // Fetch Customers
   const fetchCustomers = async () => {
     try {
       const response = await API.get("/customers/?limit=100");
@@ -67,7 +83,7 @@ function Orders() {
     }
   };
 
-  // Fetch products
+  // Fetch Products
   const fetchProducts = async () => {
     try {
       const response = await API.get("/products/?limit=100");
@@ -77,7 +93,7 @@ function Orders() {
     }
   };
 
-  // Place new order
+  // Place New Order
   const placeOrder = async (e) => {
     e.preventDefault();
 
@@ -106,6 +122,8 @@ function Orders() {
 
       await fetchOrders();
       await fetchProducts();
+
+      setCurrentPage(1);
     } catch (err) {
       setError(err.response?.data?.detail || "Unable to place order");
     } finally {
@@ -113,7 +131,7 @@ function Orders() {
     }
   };
 
-  // View order details
+  // View Order Details
   const viewDetails = async (orderId) => {
     setError("");
     setMessage("");
@@ -128,7 +146,7 @@ function Orders() {
     }
   };
 
-  // Cancel order
+  // Cancel Order
   const cancelOrder = async (orderId) => {
     const confirmCancel = window.confirm(
       "Are you sure you want to cancel this order?"
@@ -155,7 +173,7 @@ function Orders() {
     }
   };
 
-  // Admin updates order status
+  // Admin Update Order Status
   const updateOrderStatus = async (orderId, newStatus) => {
     const confirmUpdate = window.confirm(
       `Are you sure you want to change order #${orderId} to ${newStatus}?`
@@ -199,18 +217,89 @@ function Orders() {
     return transitions[status] || null;
   };
 
-  // Filter orders by status
-  const filteredOrders = filterStatus
-    ? orders.filter((order) => order.status === filterStatus)
-    : orders;
+  // Search + Status + Date Filter
+  const filteredOrders = orders.filter((order) => {
+    const searchValue = searchOrder.toLowerCase().trim();
 
-  // Status badge CSS class
+    const orderId = String(order.id || order.order_id || "").toLowerCase();
+    const customerIdValue = String(order.customer_id || "").toLowerCase();
+
+    const matchesSearch =
+      !searchValue ||
+      orderId.includes(searchValue) ||
+      customerIdValue.includes(searchValue);
+
+    const matchesStatus =
+      !filterStatus || order.status === filterStatus;
+
+    const orderDate =
+      order.created_at || order.order_date || order.date || "";
+
+    const matchesDate =
+      !filterDate ||
+      (orderDate && String(orderDate).substring(0, 10) === filterDate);
+
+    return matchesSearch && matchesStatus && matchesDate;
+  });
+
+  // Pagination
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredOrders.length / pageSize)
+  );
+
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const paginatedOrders = filteredOrders.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  // Reset page when filters change
+  const handleSearchChange = (value) => {
+    setSearchOrder(value);
+    setCurrentPage(1);
+  };
+
+  const handleStatusChange = (value) => {
+    setFilterStatus(value);
+    setCurrentPage(1);
+  };
+
+  const handleDateChange = (value) => {
+    setFilterDate(value);
+    setCurrentPage(1);
+  };
+
+  const handlePageSizeChange = (value) => {
+    setPageSize(Number(value));
+    setCurrentPage(1);
+  };
+
+  const resetFilters = () => {
+    setSearchOrder("");
+    setFilterStatus("");
+    setFilterDate("");
+    setCurrentPage(1);
+  };
+
+  // Status Badge CSS
   const getStatusClass = (status) => {
     return status?.toLowerCase();
   };
 
+  // Total Revenue (excluding cancelled orders)
+  const totalRevenue = orders
+    .filter((order) => order.status !== "CANCELLED")
+    .reduce(
+      (total, order) => total + Number(order.total_amount || 0),
+      0
+    );
+
   return (
     <div className="orders-page">
+
+      {/* Header */}
       <div className="orders-header">
         <div>
           <h2>Orders Management</h2>
@@ -223,15 +312,51 @@ function Orders() {
         </div>
       </div>
 
+      {/* Summary Cards */}
+      <div className="orders-summary">
+
+        <div className="orders-summary-card">
+          <span>Total Orders</span>
+          <h3>{orders.length}</h3>
+        </div>
+
+        <div className="orders-summary-card">
+          <span>Active Orders</span>
+          <h3>
+            {
+              orders.filter((order) =>
+                ["PENDING", "CONFIRMED", "SHIPPED"].includes(order.status)
+              ).length
+            }
+          </h3>
+        </div>
+
+        <div className="orders-summary-card">
+          <span>Delivered Orders</span>
+          <h3>
+            {orders.filter((order) => order.status === "DELIVERED").length}
+          </h3>
+        </div>
+
+        <div className="orders-summary-card">
+          <span>Total Revenue</span>
+          <h3>₹{totalRevenue.toFixed(2)}</h3>
+        </div>
+
+      </div>
+
+      {/* Messages */}
       {message && <div className="orders-success">{message}</div>}
       {error && <div className="orders-error">{error}</div>}
 
       <div className="orders-grid">
+
         {/* Place Order Form */}
         <div className="order-form-card">
           <h3>Place New Order</h3>
 
           <form onSubmit={placeOrder}>
+
             <label>Select Customer</label>
 
             <select
@@ -281,17 +406,38 @@ function Orders() {
             <button type="submit" disabled={loading}>
               {loading ? "Placing Order..." : "Place Order"}
             </button>
+
           </form>
         </div>
 
         {/* Orders List */}
         <div className="orders-list-card">
+
           <div className="orders-list-header">
             <h3>All Orders</h3>
 
+            <button
+              className="refresh-orders-btn"
+              onClick={refreshOrders}
+              disabled={refreshing}
+            >
+              {refreshing ? "Refreshing..." : "↻ Refresh Orders"}
+            </button>
+          </div>
+
+          {/* Filters */}
+          <div className="orders-filters">
+
+            <input
+              type="text"
+              placeholder="Search Order ID or Customer ID"
+              value={searchOrder}
+              onChange={(e) => handleSearchChange(e.target.value)}
+            />
+
             <select
               value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
+              onChange={(e) => handleStatusChange(e.target.value)}
             >
               <option value="">All Status</option>
               <option value="PENDING">Pending</option>
@@ -300,10 +446,29 @@ function Orders() {
               <option value="DELIVERED">Delivered</option>
               <option value="CANCELLED">Cancelled</option>
             </select>
+
+            <input
+              type="date"
+              value={filterDate}
+              onChange={(e) => handleDateChange(e.target.value)}
+            />
+
+            <button className="reset-orders-filter" onClick={resetFilters}>
+              Reset Filters
+            </button>
+
           </div>
 
+          <div className="orders-results-info">
+            Showing {filteredOrders.length > 0 ? startIndex + 1 : 0}-
+            {Math.min(startIndex + pageSize, filteredOrders.length)} of{" "}
+            {filteredOrders.length} orders
+          </div>
+
+          {/* Table */}
           <div className="orders-table-wrapper">
             <table className="orders-table">
+
               <thead>
                 <tr>
                   <th>Order ID</th>
@@ -315,7 +480,8 @@ function Orders() {
               </thead>
 
               <tbody>
-                {filteredOrders.map((order) => {
+
+                {paginatedOrders.map((order) => {
                   const nextStatus = getNextStatus(order.status);
 
                   return (
@@ -338,6 +504,7 @@ function Orders() {
                       </td>
 
                       <td className="order-actions">
+
                         <button
                           className="details-btn"
                           onClick={() => viewDetails(order.id)}
@@ -354,7 +521,7 @@ function Orders() {
                           </button>
                         )}
 
-                        {/* Admin-only status update */}
+                        {/* Admin-only Status Update */}
                         {isAdmin && nextStatus && (
                           <button
                             className="update-status-btn"
@@ -368,31 +535,77 @@ function Orders() {
                               : nextStatus}
                           </button>
                         )}
+
                       </td>
                     </tr>
                   );
                 })}
 
-                {filteredOrders.length === 0 && (
+                {paginatedOrders.length === 0 && (
                   <tr>
                     <td colSpan="5" className="no-orders">
                       No orders found
                     </td>
                   </tr>
                 )}
+
               </tbody>
             </table>
           </div>
+
+          {/* Pagination */}
+          <div className="orders-pagination">
+
+            <div>
+              <label>Rows per page: </label>
+
+              <select
+                value={pageSize}
+                onChange={(e) => handlePageSizeChange(e.target.value)}
+              >
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+
+            <div className="orders-pagination-buttons">
+
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage >= totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Next
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
       </div>
 
       {/* Order Details */}
       {selectedOrder && (
         <div className="order-details-card">
+
           <div className="order-details-header">
             <h3>Order Details - #{selectedOrder.order_id}</h3>
 
-            <button onClick={() => setSelectedOrder(null)}>Close</button>
+            <button onClick={() => setSelectedOrder(null)}>
+              Close
+            </button>
           </div>
 
           <p>
@@ -411,6 +624,7 @@ function Orders() {
           <h4>Ordered Products</h4>
 
           <table className="orders-table">
+
             <thead>
               <tr>
                 <th>Product ID</th>
@@ -430,9 +644,12 @@ function Orders() {
                 </tr>
               ))}
             </tbody>
+
           </table>
+
         </div>
       )}
+
     </div>
   );
 }

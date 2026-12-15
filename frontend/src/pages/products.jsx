@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import "./Products.css";
@@ -6,6 +5,10 @@ import "./Products.css";
 function Products() {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
+  const [stockFilter, setStockFilter] = useState("ALL");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -144,9 +147,59 @@ function Products() {
     }
   };
 
+  // Get Unique Categories
+  const categories = [
+    ...new Set(
+      products
+        .map((product) => product.category)
+        .filter(Boolean)
+    ),
+  ];
+
+  // Filter Products
+  const filteredProducts = products.filter((product) => {
+    const matchesCategory =
+      categoryFilter === "ALL" ||
+      product.category === categoryFilter;
+
+    const quantity = Number(product.quantity || 0);
+
+    const matchesStock =
+      stockFilter === "ALL" ||
+      (stockFilter === "IN_STOCK" && quantity > 10) ||
+      (stockFilter === "LOW_STOCK" &&
+        quantity > 0 &&
+        quantity <= 10) ||
+      (stockFilter === "OUT_OF_STOCK" && quantity === 0);
+
+    return matchesCategory && matchesStock;
+  });
+
+  // Pagination
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / pageSize)
+  );
+
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const paginatedProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  // Reset Filters
+  const resetFilters = () => {
+    setSearch("");
+    setCategoryFilter("ALL");
+    setStockFilter("ALL");
+    setCurrentPage(1);
+  };
+
   return (
     <div className="products-page">
       {/* Product Form */}
+
       <div className="product-form-card">
         <h2>{editId ? "Update Product" : "Add New Product"}</h2>
 
@@ -217,6 +270,7 @@ function Products() {
       </div>
 
       {/* Product List */}
+
       <div className="product-list-card">
         <div className="product-list-header">
           <h2>Products List</h2>
@@ -225,62 +279,170 @@ function Products() {
             type="text"
             placeholder="Search products..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             className="product-search"
           />
         </div>
 
+        {/* Filters */}
+
+        <div className="product-filters">
+          <select
+            value={categoryFilter}
+            onChange={(e) => {
+              setCategoryFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+          >
+            <option value="ALL">All Categories</option>
+
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={stockFilter}
+            onChange={(e) => {
+              setStockFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+          >
+            <option value="ALL">All Stock Status</option>
+            <option value="IN_STOCK">In Stock (&gt;10)</option>
+            <option value="LOW_STOCK">Low Stock (1-10)</option>
+            <option value="OUT_OF_STOCK">Out of Stock (0)</option>
+          </select>
+
+          <select
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
+              setCurrentPage(1);
+            }}
+          >
+            <option value={5}>5 Per Page</option>
+            <option value={10}>10 Per Page</option>
+            <option value={20}>20 Per Page</option>
+          </select>
+
+          <button
+            className="btn-secondary"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        <div className="product-count">
+          Showing {filteredProducts.length} matching products
+        </div>
+
         {loading ? (
           <p className="loading-text">Loading products...</p>
-        ) : products.length === 0 ? (
+        ) : filteredProducts.length === 0 ? (
           <p className="empty-text">No products found.</p>
         ) : (
-          <div className="table-container">
-            <table className="products-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Category</th>
-                  <th>Price</th>
-                  <th>Quantity</th>
-                  <th>Description</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {products.map((product) => (
-                  <tr key={product.id}>
-                    <td>{product.id}</td>
-                    <td>{product.name}</td>
-                    <td>{product.category || "-"}</td>
-                    <td>₹{Number(product.price).toFixed(2)}</td>
-                    <td>{product.quantity}</td>
-                    <td>{product.description || "-"}</td>
-
-                    <td>
-                      <div className="action-buttons">
-                        <button
-                          className="btn-edit"
-                          onClick={() => handleEdit(product)}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="btn-delete"
-                          onClick={() => handleDelete(product.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+          <>
+            <div className="table-container">
+              <table className="products-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Stock Status</th>
+                    <th>Description</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+
+                <tbody>
+                  {paginatedProducts.map((product) => {
+                    const quantity = Number(product.quantity || 0);
+
+                    let stockStatus = "In Stock";
+                    let stockClass = "in-stock";
+
+                    if (quantity === 0) {
+                      stockStatus = "Out of Stock";
+                      stockClass = "out-of-stock";
+                    } else if (quantity <= 10) {
+                      stockStatus = "Low Stock";
+                      stockClass = "low-stock";
+                    }
+
+                    return (
+                      <tr key={product.id}>
+                        <td>{product.id}</td>
+                        <td>{product.name}</td>
+                        <td>{product.category || "-"}</td>
+                        <td>
+                          ₹{Number(product.price).toFixed(2)}
+                        </td>
+                        <td>{quantity}</td>
+
+                        <td>
+                          <span className={`stock-badge ${stockClass}`}>
+                            {stockStatus}
+                          </span>
+                        </td>
+
+                        <td>{product.description || "-"}</td>
+
+                        <td>
+                          <div className="action-buttons">
+                            <button
+                              className="btn-edit"
+                              onClick={() => handleEdit(product)}
+                            >
+                              Edit
+                            </button>
+
+                            <button
+                              className="btn-delete"
+                              onClick={() => handleDelete(product.id)}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+
+            <div className="product-pagination">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Next
+              </button>
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -1,136 +1,180 @@
-
-/* ===============================
-   Orders Page
-================================ */
+/* ==============================
+   ORDERS PAGE
+============================== */
 
 .orders-page {
-  padding: 30px;
+  padding: 25px;
   color: #1e293b;
-  font-family: Arial, sans-serif;
-  width: 100%;
-  box-sizing: border-box;
+  background: #f8fafc;
+  min-height: 100vh;
 }
 
 .orders-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   margin-bottom: 25px;
 }
 
 .orders-header h2 {
   font-size: 28px;
   margin-bottom: 8px;
+  color: #0f172a;
 }
 
 .orders-header p {
   color: #64748b;
-  font-size: 15px;
+  margin: 0;
 }
 
 .orders-count {
-  background: #e0e7ff;
-  color: #4338ca;
-  padding: 15px 22px;
+  background: white;
+  padding: 15px 25px;
   border-radius: 12px;
-  font-weight: 600;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #64748b;
 }
 
 .orders-count strong {
-  display: block;
-  font-size: 25px;
-  margin-top: 5px;
+  font-size: 24px;
+  color: #2563eb;
 }
 
-/* ===============================
-   Vertical Grid Layout
-================================ */
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
+.orders-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.orders-summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #2563eb;
+  transition: 0.3s;
+}
+
+.orders-summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.orders-summary-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.orders-summary-card h3 {
+  font-size: 25px;
+  margin-top: 12px;
+  color: #0f172a;
+}
+
+/* ==============================
+   SUCCESS AND ERROR
+============================== */
+
+.orders-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #bbf7d0;
+}
+
+.orders-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+}
+
+/* ==============================
+   MAIN GRID
+============================== */
 
 .orders-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 25px;
-  width: 100%;
-  align-items: stretch;
+  align-items: start;
 }
 
-/* ===============================
-   Cards
-================================ */
+/* ==============================
+   ORDER FORM
+============================== */
 
-.order-form-card,
-.orders-list-card,
-.order-details-card {
+.order-form-card {
   background: white;
-  border-radius: 14px;
   padding: 25px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e2e8f0;
-  width: 100%;
-  box-sizing: border-box;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.order-form-card h3,
-.orders-list-card h3,
-.order-details-card h3 {
-  font-size: 20px;
+.order-form-card h3 {
   margin-bottom: 22px;
-  color: #1e293b;
+  font-size: 20px;
+  color: #0f172a;
 }
-
-/* ===============================
-   Order Form
-================================ */
 
 .order-form-card form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .order-form-card label {
+  margin-bottom: 8px;
+  margin-top: 15px;
   font-size: 14px;
   font-weight: 600;
-  color: #475569;
-  margin-top: 5px;
+  color: #334155;
 }
 
 .order-form-card input,
 .order-form-card select {
   width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
+  padding: 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 14px;
-  background: #f8fafc;
-  outline: none;
-  transition: 0.2s ease;
+  background: white;
+  box-sizing: border-box;
 }
 
 .order-form-card input:focus,
 .order-form-card select:focus {
-  border-color: #4f46e5;
-  background: white;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .order-form-card button {
-  margin-top: 15px;
+  margin-top: 25px;
   padding: 13px;
-  background: #4f46e5;
+  background: #2563eb;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.3s;
 }
 
 .order-form-card button:hover {
-  background: #4338ca;
-  transform: translateY(-1px);
+  background: #1d4ed8;
 }
 
 .order-form-card button:disabled {
@@ -138,9 +182,17 @@
   cursor: not-allowed;
 }
 
-/* ===============================
-   Orders List Header
-================================ */
+/* ==============================
+   ORDERS LIST
+============================== */
+
+.orders-list-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
 
 .orders-list-header {
   display: flex;
@@ -151,21 +203,86 @@
 }
 
 .orders-list-header h3 {
-  margin-bottom: 0;
+  font-size: 21px;
+  color: #0f172a;
 }
 
-.orders-list-header select {
-  padding: 10px 14px;
+/* ==============================
+   REFRESH BUTTON
+============================== */
+
+.refresh-orders-btn {
+  padding: 10px 16px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.refresh-orders-btn:hover {
+  background: #dbeafe;
+}
+
+.refresh-orders-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   FILTERS
+============================== */
+
+.orders-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.orders-filters input,
+.orders-filters select {
+  width: 100%;
+  padding: 11px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background: #f8fafc;
-  font-size: 14px;
-  outline: none;
+  background: white;
+  font-size: 13px;
+  box-sizing: border-box;
 }
 
-/* ===============================
-   Orders Table
-================================ */
+.orders-filters input:focus,
+.orders-filters select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.reset-orders-filter {
+  padding: 10px 15px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reset-orders-filter:hover {
+  background: #e2e8f0;
+}
+
+.orders-results-info {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+/* ==============================
+   TABLE
+============================== */
 
 .orders-table-wrapper {
   width: 100%;
@@ -178,21 +295,17 @@
   min-width: 650px;
 }
 
-.orders-table thead {
-  background: #f1f5f9;
-}
-
 .orders-table th {
-  padding: 16px;
-  text-align: left;
+  background: #f1f5f9;
   color: #475569;
-  font-size: 14px;
-  font-weight: 700;
-  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
 }
 
 .orders-table td {
-  padding: 16px;
+  padding: 15px;
   border-bottom: 1px solid #e2e8f0;
   font-size: 14px;
   color: #334155;
@@ -202,22 +315,17 @@
   background: #f8fafc;
 }
 
-.no-orders {
-  text-align: center;
-  padding: 30px !important;
-  color: #64748b !important;
-}
-
-/* ===============================
-   Order Status Badges
-================================ */
+/* ==============================
+   STATUS BADGES
+============================== */
 
 .order-status {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
+  text-transform: uppercase;
 }
 
 .order-status.pending {
@@ -245,35 +353,33 @@
   color: #991b1b;
 }
 
-/* ===============================
-   Action Buttons
-================================ */
+/* ==============================
+   ACTION BUTTONS
+============================== */
 
 .order-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  align-items: center;
 }
 
 .order-actions button {
-  white-space: nowrap;
   padding: 8px 12px;
   border: none;
   border-radius: 6px;
-  cursor: pointer;
   font-size: 12px;
   font-weight: 600;
-  transition: 0.2s ease;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 .details-btn {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
 .details-btn:hover {
-  background: #c7d2fe;
+  background: #bfdbfe;
 }
 
 .cancel-btn {
@@ -285,43 +391,111 @@
   background: #fecaca;
 }
 
-/* Admin Status Update Button */
-
 .update-status-btn {
-  background: #4f46e5;
-  color: white;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .update-status-btn:hover {
-  background: #4338ca;
-  transform: translateY(-1px);
+  background: #bbf7d0;
 }
 
 .update-status-btn:disabled {
-  background: #94a3b8;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* ===============================
-   Order Details
-================================ */
+.no-orders {
+  text-align: center;
+  padding: 30px !important;
+  color: #64748b !important;
+}
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.orders-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.orders-pagination label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.orders-pagination select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+}
+
+.orders-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orders-pagination-buttons span {
+  font-size: 13px;
+  color: #475569;
+}
+
+.orders-pagination-buttons button {
+  padding: 9px 14px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.orders-pagination-buttons button:hover:not(:disabled) {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.orders-pagination-buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   ORDER DETAILS
+============================== */
 
 .order-details-card {
+  background: white;
+  padding: 25px;
   margin-top: 25px;
-  border-left: 4px solid #4f46e5;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
 }
 
 .order-details-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
+}
+
+.order-details-header h3 {
+  color: #0f172a;
 }
 
 .order-details-header button {
+  padding: 9px 16px;
   background: #fee2e2;
-  color: #b91c1c;
+  color: #991b1b;
   border: none;
-  padding: 8px 14px;
   border-radius: 7px;
   cursor: pointer;
   font-weight: 600;
@@ -334,35 +508,30 @@
 
 .order-details-card h4 {
   margin: 25px 0 15px;
+  color: #0f172a;
 }
 
-/* ===============================
-   Success / Error Messages
-================================ */
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
 
-.orders-success {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
-  padding: 14px 18px;
-  border-radius: 8px;
-  margin-bottom: 20px;
+@media (max-width: 1200px) {
+  .orders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-filters {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-.orders-error {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  padding: 14px 18px;
-  border-radius: 8px;
-  margin-bottom: 20px;
+@media (max-width: 900px) {
+  .orders-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* ===============================
-   Responsive Layout
-================================ */
-
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .orders-page {
     padding: 15px;
   }
@@ -370,7 +539,14 @@
   .orders-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 15px;
+  }
+
+  .orders-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-filters {
+    grid-template-columns: 1fr;
   }
 
   .orders-list-header {
@@ -378,20 +554,17 @@
     align-items: flex-start;
   }
 
-  .orders-list-header select {
-    width: 100%;
-  }
-
-  .order-actions {
+  .orders-pagination {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .order-actions button {
-    width: 100%;
+  .orders-pagination-buttons {
+    flex-wrap: wrap;
   }
 
-  .orders-table {
-    min-width: 700px;
+  .order-form-card,
+  .orders-list-card {
+    padding: 18px;
   }
 }
