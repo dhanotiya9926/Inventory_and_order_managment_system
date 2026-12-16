@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
-import "./Products.css";
+import "./products.css";
 
 function Products() {
   const [products, setProducts] = useState([]);
