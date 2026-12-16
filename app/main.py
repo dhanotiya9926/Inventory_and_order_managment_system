@@ -25,7 +25,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://stockmaster-fpx21d2d3-abhishek-30a5.vercel.app"
+        "https://stockmasterdb-one.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
