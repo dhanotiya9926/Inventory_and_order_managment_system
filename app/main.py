@@ -1,7 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import users
 
+from app.database import Base, engine
+
+# Import all models
+from app.models import User, Product, InventoryTransaction, Customer, Order, OrderItem
+
+# Import routers
+from app.routers import users
 from app.routers import product, inventory, customer, order, auth
 
 app = FastAPI(
@@ -9,6 +15,9 @@ app = FastAPI(
     description="Backend API for managing products, inventory, customers, and orders",
     version="1.1.0"
 )
+
+# Create database tables
+Base.metadata.create_all(bind=engine)
 
 # CORS Configuration
 app.add_middleware(

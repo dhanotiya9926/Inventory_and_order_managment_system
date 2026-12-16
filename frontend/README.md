@@ -1,16 +1,129 @@
-# React + Vite
+# 📦 StockMaster – Inventory & Order Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack Inventory and Order Management System built to manage products, stock levels, customers, and orders efficiently with secure role-based access control.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Secure JWT-based Authentication
+- Admin and Staff Role-Based Access Control
+- Product Management (Add, Update, Delete, View)
+- Inventory and Stock Management
+- Customer Management
+- Order Placement and Management
+- Order Cancellation and Status Updates
+- Dashboard with Business Analytics
+- Low Stock Monitoring
+- Search, Filtering, and Pagination
+- User Management (Admin Only)
+- RESTful API Architecture
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- JWT Authentication
+- Pydantic
 
-## Expanding the ESLint configuration
+### Frontend
+- React.js
+- Vite
+- Axios
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Tools
+- Git
+- GitHub
+- VS Code
+- Swagger UI
+- Pytest
+
+## 👥 User Roles
+
+### Admin
+- Manage Products
+- Manage Inventory
+- Manage Customers
+- Manage Orders
+- Create and Manage Staff Accounts
+- Access Dashboard Analytics
+
+### Staff
+- View Products
+- Perform permitted Inventory Operations
+- Manage Customers
+- Create and Manage Orders
+
+## ⚙️ Installation
+
+### 1. Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd inventory-order-managment-system
+```
+
+### 2. Backend Setup
+
+```bash
+python -m venv venv
+```
+
+Activate virtual environment:
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure your `.env` file with database and JWT settings.
+
+Run backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+http://127.0.0.1:8000
+
+API Documentation:
+
+http://127.0.0.1:8000/docs
+
+### 3. Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+
+http://localhost:5173
+
+## 🔐 Security
+
+- JWT-based Authentication
+- Password Hashing
+- Role-Based Authorization
+- Protected API Endpoints
+
+## 📌 Project Purpose
+
+This project demonstrates full-stack application development, REST API design, database management, authentication, authorization, and inventory workflow automation.
+
+## 👨‍💻 Developer
+
+MCA Student | Python Backend Developer
