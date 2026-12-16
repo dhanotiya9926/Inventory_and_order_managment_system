@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import API from "../services/api";
-import "./Orders.css";
+import "./orders.css";
 
 function Orders() {
   const [orders, setOrders] = useState([]);
